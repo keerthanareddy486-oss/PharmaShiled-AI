@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Multilingual voice and manual adverse drug reaction reporting demonstration." />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>Voice ADR Reporting | PharmaShield AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="css/voice-report.css" />
+    <script src="js/api.js?v=auth-phase2" defer></script>
+    <script src="js/voice-report.js" defer></script>
+  </head>
+  <body class="voice-report-page">
+    <div class="app-shell">
+      <aside class="sidebar" id="voice-sidebar" aria-label="Main navigation">
+        <a class="brand" href="../index.html" aria-label="PharmaShield AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3.5 27 7.7v7.8c0 6.3-4.5 10.8-11 13-6.5-2.2-11-6.7-11-13V7.7L16 3.5Z" fill="currentColor" opacity=".16" />
+              <path d="M16 3.5 27 7.7v7.8c0 6.3-4.5 10.8-11 13-6.5-2.2-11-6.7-11-13V7.7L16 3.5Z" stroke="currentColor" stroke-width="2" />
+              <path d="M16 10v11M10.5 15.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>PharmaShield</strong><span>AI SAFETY PLATFORM</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list" aria-label="Workspace pages">
+          <a class="nav-link" href="../index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="../dashboard.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12M10 19.5V5M16 19.5v-9M22 19.5H2"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="analyze.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>Analyze ADR</span>
+          </a>
+          <a class="nav-link active" href="voice-report.html#voice-assistant" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+            <span>Voice Reporting</span>
+          </a>
+          <a class="nav-link" href="drug-insights.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.75Z"/><path d="M12 7.5v5M12 16h.01"/></svg>
+            <span>Drug Safety Insights</span>
+          </a>
+          <a class="nav-link" href="cases.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.5v12H7a2 2 0 0 1-2-2v-12a2.5 2.5 0 0 1 2-2.5Z"/><path d="M14 4v5h4M8.5 13h7M8.5 16.5h7"/></svg>
+            <span>Reports</span>
+          </a>
+          <a class="nav-link" href="assistant.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4.5 3v-3H5z"/><path d="M8 9h8M8 12h5"/></svg><span>Safety Assistant</span></a>
+          <a class="nav-link" href="../dashboard.html#settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15.1 21 16.3l-1.8 3.1-1.9-.7a7.6 7.6 0 0 1-1.7 1l-.3 2h-3.6l-.3-2a7.6 7.6 0 0 1-1.7-1l-1.9.7-1.8-3.1 1.6-1.2a7 7 0 0 1 0-2.1L6 11.8l1.8-3.1 1.9.7a7.6 7.6 0 0 1 1.7-1l.3-2h3.6l.3 2a7.6 7.6 0 0 1 1.7 1l1.9-.7 1.8 3.1-1.6 1.2a7 7 0 0 1 0 2.1Z" transform="translate(-1 -1) scale(.96)"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.5Z"/><path d="m8.7 12.2 2.1 2.1 4.6-4.6"/></svg></span>
+            <strong>Demo workspace</strong>
+            <span>Browser-memory demo only. Do not enter real patient details.</span>
+          </div>
+          <button class="profile-button voice-profile" id="voice-profile" type="button" aria-label="Signed-in account">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Loading account…</strong><small>Loading role</small></span>
+            <svg class="profile-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="voice-sidebar-scrim"></div>
+
+      <main class="main-content voice-main" id="voice-report-page">
+        <header class="topbar voice-topbar">
+          <button class="menu-toggle" id="voice-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><a href="../dashboard.html">Dashboard</a><span class="crumb-separator">/</span><strong>Voice Reporting</strong></div>
+          <div class="voice-topbar-actions">
+            <span class="environment-pill"><span></span> DEMO ENVIRONMENT</span>
+            <button class="icon-button notification-button" id="voice-notifications" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><i></i>
+            </button>
+            <span class="topbar-avatar" aria-label="Signed-in account">—</span>
+          </div>
+        </header>
+
+        <div class="page-content voice-content">
+          <section class="voice-welcome">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> MULTILINGUAL REPORT INTAKE</div>
+              <h1>Voice ADR Reporting<span class="title-period">.</span></h1>
+              <p class="welcome-subtitle">Tell us what happened in your own words. Record audio, answer the guided questions, or use the manual form.</p>
+            </div>
+            <span class="voice-demo-pill"><i></i> FRONTEND DEMO</span>
+          </section>
+
+          <div class="voice-safety-notice" role="note">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7v4.5M10 14.2h.01"/></svg>
+            <p><strong>Use synthetic details only.</strong> This page does not diagnose or recommend treatment. Confirmed report details are sent to the backend for storage; audio is not uploaded.</p>
+          </div>
+
+          <section class="voice-preferences panel" aria-label="Voice and language preferences">
+            <div class="language-intro">
+              <span class="language-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 3.5 9M2.5 14h7M12.5 19l4-11 4 11M14 15h5"/></svg></span>
+              <div><strong>Choose your language</strong><small>Used for speech recognition and spoken prompts</small></div>
+            </div>
+            <label class="language-select-label" for="voice-language">Report language</label>
+            <span class="language-select-wrap"><select id="voice-language"><option value="te-IN">Telugu · తెలుగు</option><option value="hi-IN">Hindi · हिन्दी</option><option value="en-IN" selected>English · India</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></span>
+            <div class="voice-accessibility-actions">
+              <button class="voice-quiet-button" id="read-instructions" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3ZM13 7a4 4 0 0 1 0 6M15 4.5a7.5 7.5 0 0 1 0 11"/></svg>Read instructions</button>
+              <button class="voice-quiet-button" id="read-captured-answers" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3ZM13 7a4 4 0 0 1 0 6M15 4.5a7.5 7.5 0 0 1 0 11"/></svg>Read my answers</button>
+            </div>
+          </section>
+
+          <div class="voice-workspace-grid">
+            <section class="panel assistant-panel" id="voice-assistant" aria-labelledby="assistant-title">
+              <div class="voice-panel-header">
+                <span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></span>
+                <div><span class="panel-eyebrow">GUIDED VOICE ASSISTANT</span><h2 id="assistant-title">Let's build your report, one question at a time</h2></div>
+                <span class="assistant-step-badge" id="assistant-step-badge">STEP 1 OF 4</span>
+              </div>
+
+              <div class="assistant-progress" aria-hidden="true"><span id="assistant-progress-fill"></span></div>
+
+              <div class="question-card">
+                <span class="question-number" id="question-number">QUESTION 1</span>
+                <p class="question-text" id="assistant-question">Which medicine did you take?</p>
+                <button class="question-speak-button" id="speak-current-question" type="button" aria-label="Read this question aloud">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3ZM13 7a4 4 0 0 1 0 6M15 4.5a7.5 7.5 0 0 1 0 11"/></svg>
+                  Listen to question
+                </button>
+              </div>
+
+              <label class="answer-label" for="assistant-answer">Your answer <span>Speak or type. Leave blank if you do not know.</span></label>
+              <textarea class="assistant-answer" id="assistant-answer" rows="3" maxlength="400" placeholder="Type your answer here, or use the voice input button below." autocomplete="off"></textarea>
+              <p class="recognition-interim" id="recognition-interim" aria-live="polite"></p>
+
+              <div class="speech-controls">
+                <button class="speech-start-button" id="start-speech-input" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5M7 17.5h6"/></svg>
+                  <span>Start voice answer</span>
+                </button>
+                <button class="speech-stop-button" id="stop-speech-input" type="button" disabled>
+                  <span class="speech-stop-icon"></span>Stop listening
+                </button>
+                <span class="speech-status" id="speech-status" role="status" aria-live="polite">Voice recognition is separate from audio recording.</span>
+              </div>
+
+              <div class="assistant-navigation">
+                <button class="assistant-previous" id="previous-question" type="button" disabled>← Previous</button>
+                <div><button class="assistant-skip" id="skip-question" type="button">Skip for now</button><button class="assistant-next" id="next-question" type="button">Next question <span aria-hidden="true">→</span></button></div>
+              </div>
+            </section>
+
+            <section class="panel recorder-panel" aria-labelledby="recorder-title">
+              <div class="recorder-header">
+                <span class="recorder-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="9"/></svg></span>
+                <div><span class="panel-eyebrow">OPTIONAL AUDIO</span><h2 id="recorder-title">Record a voice note</h2></div>
+              </div>
+              <p class="recorder-description">Audio recording runs independently. It continues through pauses until you select <strong>Stop Recording</strong>.</p>
+
+              <div class="recording-status-row">
+                <span class="recording-state-indicator" id="recording-indicator"></span>
+                <span class="recording-state" id="recording-status" role="status" aria-live="polite">Ready to record</span>
+                <time class="recording-timer" id="recording-timer" aria-label="Recording duration">00:00</time>
+              </div>
+
+              <button class="large-microphone-button" id="start-recording" type="button" aria-label="Start audio recording">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="3" width="8" height="15" rx="4"/><path d="M6 13a8 8 0 0 0 16 0M14 21v4M10 25h8"/></svg>
+                <span>Start Recording</span>
+              </button>
+              <button class="stop-recording-button" id="stop-recording" type="button" disabled><span></span>Stop Recording</button>
+
+              <div class="recording-secondary-actions">
+                <button class="recorder-action" id="play-recording" type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z"/></svg>Play Recording</button>
+                <button class="recorder-action" id="record-again" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.5 6.5 0 1 0 17 11M16.5 4v4h-4"/></svg>Record Again</button>
+                <button class="recorder-action" id="upload-audio" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6.5 6.5 10 3l3.5 3.5M4 11v5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"/></svg>Upload Audio</button>
+              </div>
+              <input id="audio-file-input" type="file" accept="audio/*" hidden />
+              <p class="audio-file-name" id="audio-file-name">No audio recording or file selected.</p>
+              <audio class="recording-playback" id="recording-playback" controls hidden></audio>
+              <p class="audio-support-note" id="audio-support-note">Microphone access may require permission and a secure page (HTTPS or localhost).</p>
+            </section>
+          </div>
+
+          <details class="manual-report-details" id="manual-report-details">
+            <summary><span class="manual-summary-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V5A1.5 1.5 0 0 1 5 3.5Z"/><path d="M7 7h6M7 10h6M7 13h4"/></svg></span><span><strong>Prefer to type everything?</strong><small>Use the manual report form instead of voice recognition.</small></span><svg class="manual-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></summary>
+            <form class="manual-report-form" id="manual-report-form">
+              <p class="manual-help">Fill in what you know. Leave anything unknown blank; it will be marked “Not provided” for review.</p>
+              <div class="manual-field-grid">
+                <label class="manual-field"><span>Which medicine did you take?</span><input name="medicine" type="text" maxlength="200" placeholder="Medicine name, if known" /></label>
+                <label class="manual-field"><span>What problem did you experience?</span><textarea name="problem" rows="2" maxlength="600" placeholder="Describe the problem, if known"></textarea></label>
+                <label class="manual-field"><span>When did the problem start?</span><input name="start" type="text" maxlength="200" placeholder="For example, after the second dose" /></label>
+                <label class="manual-field"><span>How long did the problem continue?</span><input name="duration" type="text" maxlength="200" placeholder="Duration, if known" /></label>
+              </div>
+              <div class="manual-form-footer"><span>Manual entry goes to the same review-before-submit step.</span><button class="primary-button" type="submit">Review manual answers <span aria-hidden="true">→</span></button></div>
+            </form>
+          </details>
+
+          <section class="confirmation-panel panel" id="confirmation-panel" aria-labelledby="confirmation-title" hidden>
+            <div class="confirmation-heading">
+              <span class="confirmation-step">REVIEW BEFORE SUBMIT</span>
+              <h2 id="confirmation-title">Confirm your report details</h2>
+              <p>Check each answer and provide the required synthetic report details. Nothing is filled in for you.</p>
+            </div>
+            <div class="confirmation-answers" id="confirmation-answers"></div>
+            <form class="manual-report-form" id="voice-report-metadata">
+              <p class="manual-help">These required report fields are not inferred from your answers. Use synthetic values only.</p>
+              <div class="manual-field-grid">
+                <label class="manual-field"><span>Patient age</span><input id="voice-patient-age" type="number" min="1" max="120" required /></label>
+                <label class="manual-field"><span>Gender</span><select id="voice-patient-gender" required><option value="" selected disabled>Select gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+                <label class="manual-field"><span>Dosage</span><input id="voice-dosage" type="text" maxlength="60" required placeholder="e.g., 500 mg twice daily" /></label>
+                <label class="manual-field"><span>Date of reaction</span><input id="voice-reaction-date" type="date" required /></label>
+              </div>
+            </form>
+            <div class="confirmation-audio" id="confirmation-audio"></div>
+            <p class="confirm-recording-note confirm-safety-note" id="confirm-recording-note" role="status" hidden>Stop the audio recording before confirming this report. Your recording will not be stopped automatically.</p>
+            <div class="confirmation-actions">
+              <button class="confirmation-edit-button" id="edit-answers" type="button">← Edit answers</button>
+              <button class="confirmation-record-button" id="confirmation-record-again" type="button">Record again</button>
+              <button class="primary-button confirm-submit-button" id="confirm-and-submit" type="button">Confirm and Submit <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="confirm-safety-note">Selecting “Confirm and Submit” stores a synthetic ADR report in the backend. Audio remains in this browser and is not uploaded.</p>
+          </section>
+
+          <section class="submitted-reports panel" id="submitted-reports" aria-labelledby="submitted-reports-title" hidden>
+            <div class="submitted-heading"><span class="submitted-check"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-8"/></svg></span><div><h2 id="submitted-reports-title">Report saved</h2><p id="submission-status">Your report will be saved after confirmation.</p></div></div>
+            <div class="session-report-list" id="session-report-list"></div>
+            <button class="new-report-button" id="new-voice-report" type="button">Start another report <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="medical-disclaimer">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7v4.5M10 14.2h.01"/></svg>
+            <p><strong>Medical safety notice:</strong> This reporting tool does not provide a diagnosis or treatment recommendations. Reported information must be reviewed by an appropriate healthcare professional. If someone may be in immediate danger, contact local emergency services.</p>
+          </section>
+          <footer class="voice-footer"><span>PharmaShield AI · Internship showcase prototype</span><span>Synthetic reports only <i>·</i> Human review required</span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

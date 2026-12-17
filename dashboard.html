@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PharmaShield AI demonstration dashboard for adverse drug reaction reports and human review." />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>Dashboard | PharmaShield AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="frontend/js/api.js?v=auth-phase2" defer></script>
+    <script src="admin-profile-menu.js?v=profile-menu-fix" defer></script>
+    <script src="admin-logout.js?v=admin-logout-fix" defer></script>
+    <script src="dashboard.js?v=admin-logout-fix" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="PharmaShield AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3.5 27 7.7v7.8c0 6.3-4.5 10.8-11 13-6.5-2.2-11-6.7-11-13V7.7L16 3.5Z" fill="currentColor" opacity=".16" />
+              <path d="M16 3.5 27 7.7v7.8c0 6.3-4.5 10.8-11 13-6.5-2.2-11-6.7-11-13V7.7L16 3.5Z" stroke="currentColor" stroke-width="2" />
+              <path d="M16 10v11M10.5 15.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>PharmaShield</strong><span>AI SAFETY PLATFORM</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list" id="dashboard-navigation">
+          <a class="nav-link" href="dashboard.html#dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link active" href="dashboard.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12M10 19.5V5M16 19.5v-9M22 19.5H2"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="frontend/analyze.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>Analyze ADR</span>
+          </a>
+          <a class="nav-link" href="frontend/voice-report.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+            <span>Voice Reporting</span>
+          </a>
+          <a class="nav-link" href="frontend/drug-insights.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.75Z"/><path d="M12 7.5v5M12 16h.01"/></svg>
+            <span>Drug Safety Insights</span>
+          </a>
+          <a class="nav-link" href="frontend/cases.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.5v12H7a2 2 0 0 1-2-2v-12a2.5 2.5 0 0 1 2-2.5Z"/><path d="M14 4v5h4M8.5 13h7M8.5 16.5h7"/></svg>
+            <span>Reports</span>
+            <span class="nav-count" id="dashboard-report-nav-count">0</span>
+          </a>
+          <a class="nav-link" href="frontend/assistant.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4.5 3v-3H5z"/><path d="M8 9h8M8 12h5"/></svg><span>Safety Assistant</span></a>
+          <a class="nav-link" href="#user-management"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.3-3.2 2.2-5 5.5-5s5.2 1.8 5.5 5M17 8h4M19 6v4M17 15h4M17 18h4"/></svg><span>Manage Users</span></a>
+          <a class="nav-link" href="dashboard.html#settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.4 2.4-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.8l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.4-2.4 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.4-2.4 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.8l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.4 2.4-1.1.9a7 7 0 0 1-.1 1.7Z" transform="translate(-1 -1) scale(.96)"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.5Z"/><path d="m8.7 12.2 2.1 2.1 4.6-4.6"/></svg></span>
+            <strong>Demo workspace</strong>
+            <span>Synthetic sample data only. Do not enter real patient details.</span>
+          </div>
+          <button class="sidebar-user" id="sidebar-profile-button" type="button" aria-label="Open profile menu for signed-in account" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Loading account…</strong><small>Loading role</small></span>
+            <span class="user-status" aria-label="Signed-in account status"></span>
+          </button>
+          <button class="nav-link logout-link" id="logout-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H9"/></svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar dashboard-topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="topbar-title">
+            <span>PHARMACOVIGILANCE WORKSPACE</span>
+            <strong>Dashboard</strong>
+          </div>
+          <label class="dashboard-search">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg>
+            <input id="dashboard-search" type="search" placeholder="Search reports, medicines..." aria-label="Search recent reports" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" id="notifications-button" type="button" aria-label="Notifications, 3 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><i></i>
+            </button>
+            <button class="topbar-profile" id="profile-button" type="button" aria-label="Open profile menu for signed-in account" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+              <span class="topbar-avatar">AM</span>
+              <span><strong>Loading account…</strong><small>Loading role</small></span>
+              <svg class="profile-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content dashboard-content">
+          <section class="dashboard-welcome" aria-labelledby="dashboard-title">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span><time id="dashboard-date"></time></div>
+              <h1 id="dashboard-title">Dashboard<span class="title-period">.</span></h1>
+              <p class="welcome-subtitle">Monitor safety reports, review trends, and keep human review at the center.</p>
+            </div>
+            <button class="primary-button" id="open-report" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+              New ADR report
+            </button>
+          </section>
+
+          <section class="dashboard-section" id="admin-report-review-details" hidden aria-labelledby="admin-review-title">
+            <article class="panel admin-users-panel">
+              <div class="panel-heading"><div><span class="section-kicker">PUBLISHED REVIEW</span><h2 id="admin-review-title">Report review details</h2><p id="admin-review-report-id"></p></div></div>
+              <dl class="report-detail-grid">
+                <div><dt>Medicine</dt><dd id="admin-review-medicine"></dd></div><div><dt>Decision</dt><dd id="admin-review-decision"></dd></div>
+                <div><dt>Reviewer</dt><dd id="admin-reviewer-name"></dd></div><div><dt>Reviewed at</dt><dd id="admin-reviewed-at"></dd></div>
+                <div class="detail-wide"><dt>Clinical findings</dt><dd id="admin-review-findings"></dd></div>
+                <div class="detail-wide"><dt>Symptom assessment</dt><dd id="admin-review-assessment"></dd></div>
+                <div class="detail-wide"><dt>Review comments</dt><dd id="admin-review-comments"></dd></div>
+                <div class="detail-wide"><dt>Recommendations</dt><dd id="admin-review-recommendations"></dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section class="dashboard-notice" aria-label="Demonstration notice">
+            <span class="notice-symbol" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7v4.5M10 14.2h.01"/></svg></span>
+            <p><strong>Academic prototype.</strong> Reports and summaries are loaded from the demo database. Java priority labels are experimental rules, not medical conclusions; every case requires qualified human review.</p>
+          </section>
+
+          <section class="metric-grid dashboard-metrics" aria-label="Report statistics">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Total Reports</span><span class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M7 3.75h7l4.25 4.5v12H7a2 2 0 0 1-2-2v-12a2.5 2.5 0 0 1 2-2.5Z"/><path d="M14 4v5h4M8.5 13h7"/></svg></span></div>
+              <div class="metric-value" id="dashboard-total">0</div><div class="metric-foot"><span>Stored report records</span></div>
+              <div class="metric-spark spark-blue" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Medium Priority</span><span class="metric-icon green"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4L19 7"/><circle cx="12" cy="12" r="9"/></svg></span></div>
+              <div class="metric-value" id="dashboard-medium">0</div><div class="metric-foot"><span>Java demo rules</span></div>
+              <div class="metric-spark spark-green" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">High Priority Cases</span><span class="metric-icon rose"><svg viewBox="0 0 24 24"><path d="M12 3.25 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.75Z"/><path d="M12 7.5v5M12 16h.01"/></svg></span></div>
+              <div class="metric-value" id="dashboard-high">0</div><div class="metric-foot"><span class="trend caution">Rule-based flag</span><span>human review needed</span></div>
+              <div class="metric-spark spark-rose" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Pending Reviews</span><span class="metric-icon amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span></div>
+              <div class="metric-value" id="dashboard-pending">0</div><div class="metric-foot"><span class="trend caution">Needs attention</span><span>human review needed</span></div>
+              <div class="metric-spark spark-amber" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+          </section>
+
+          <section class="dashboard-section" id="drug-safety-insights" aria-labelledby="insights-title">
+            <div class="section-heading">
+              <div><span class="section-kicker">SAFETY ANALYTICS</span><h2 id="insights-title">Drug Safety Insights</h2><p>Counts are calculated from stored synthetic reports using Java demo rules.</p></div>
+              <label class="select-wrap dashboard-range"><span class="sr-only">Chart date range</span><select id="chart-range"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></label>
+            </div>
+
+            <div class="dashboard-chart-grid">
+              <article class="panel chart-card trend-card">
+                <div class="panel-heading"><div><h2>ADR reports over time</h2><p>Reports by reported reaction month</p></div><span class="chart-badge"><i></i> DATABASE DATA</span></div>
+                <div class="chart-legend-row"><span><i class="legend-blue"></i>Reports received</span><span><i class="legend-green"></i>Reviewed</span></div>
+                <div class="dashboard-line-wrap"><canvas id="reports-over-time" role="img" aria-label="Line chart showing synthetic reports received and reviewed each month"></canvas><p class="chart-fallback" hidden>Chart unavailable. Check your internet connection to load Chart.js.</p></div>
+              </article>
+
+              <article class="panel chart-card reaction-card">
+                <div class="panel-heading"><div><h2>Review status distribution</h2><p>Stored reports by reviewer status</p></div><button class="more-button" type="button" aria-label="Chart information" data-toast="Review status counts come from stored reports.">•••</button></div>
+                <div class="reaction-chart-layout">
+                  <div class="dashboard-doughnut-wrap"><canvas id="reaction-categories" role="img" aria-label="Doughnut chart of stored report review statuses"></canvas><div class="dashboard-doughnut-center"><strong id="dashboard-chart-total">0</strong><span>reports</span></div><p class="chart-fallback" hidden>Chart unavailable. Check your internet connection.</p></div>
+                  <ul class="category-legend">
+                    <li><span><i class="category-dot dot-skin"></i>Pending</span><strong id="dashboard-status-pending">0</strong></li>
+                    <li><span><i class="category-dot dot-digestive"></i>Approved</span><strong id="dashboard-status-approved">0</strong></li>
+                    <li><span><i class="category-dot dot-neuro"></i>Rejected</span><strong id="dashboard-status-rejected">0</strong></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="panel chart-card drug-chart-card">
+                <div class="panel-heading"><div><h2>Drug-wise safety reports</h2><p>Most frequently reported medicines in storage</p></div><span class="chart-note">Top 5 medicines</span></div>
+                <div class="dashboard-bar-wrap"><canvas id="drug-reports" role="img" aria-label="Bar chart showing synthetic safety report counts for five medicines"></canvas><p class="chart-fallback" hidden>Chart unavailable. Check your internet connection to load Chart.js.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="report-activity-grid">
+            <article class="panel recent-reports-panel" id="recent-reports" aria-labelledby="recent-reports-title">
+              <div class="panel-heading reports-heading dashboard-reports-heading">
+                <div><span class="section-kicker">CASE MANAGEMENT</span><h2 id="recent-reports-title">Recent Reports</h2><p>Recent submissions awaiting or completing human review</p></div>
+                <a class="subtle-link" href="frontend/cases.html">View all <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="table-scroll dashboard-table-scroll">
+                <table class="dashboard-table">
+                  <thead><tr><th scope="col">REPORT ID</th><th scope="col">MEDICINE NAME</th><th scope="col">REPORTED REACTION</th><th scope="col">PRIORITY</th><th scope="col">DATE</th><th scope="col">REVIEW STATUS</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+                  <tbody id="dashboard-report-rows"></tbody>
+                </table>
+                <div class="dashboard-empty-state" id="reports-empty-state" hidden>
+                  <span class="empty-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span>
+                  <strong>No matching reports</strong><span>Try another medicine, report ID, reaction, or status.</span>
+                  <button class="text-button" id="clear-search" type="button">Clear search</button>
+                </div>
+              </div>
+              <div class="dashboard-table-footer"><span>Showing <strong id="report-count">0</strong> stored reports</span><button class="table-refresh" id="reset-reports" type="button">Refresh reports</button></div>
+            </article>
+
+            <aside class="panel activity-panel" aria-labelledby="activity-title">
+              <div class="panel-heading"><div><span class="section-kicker">LATEST UPDATES</span><h2 id="activity-title">Recent Activity</h2><p>Recent stored reports</p></div></div>
+              <ol class="activity-list" id="dashboard-activity-list"></ol>
+              <a class="activity-link" href="frontend/cases.html">Browse recent reports <span aria-hidden="true">→</span></a>
+              <p class="activity-disclaimer">Activity reflects report submissions only. No clinical decision is produced.</p>
+            </aside>
+          </section>
+
+          <section class="dashboard-section admin-users-section" id="verification-management" aria-labelledby="verification-title" hidden>
+            <div class="section-heading"><div><span class="section-kicker">PROFESSIONAL ACCESS</span><h2 id="verification-title">Verification requests</h2><p>Review supporting credentials before granting expert or researcher access.</p></div><button class="table-refresh" id="refresh-verification-applications" type="button">Refresh requests</button></div>
+            <article class="panel admin-users-panel"><p id="verification-load-status" role="status">Loading verification requests…</p><div id="verification-application-list" aria-live="polite"></div></article>
+          </section>
+          <section class="dashboard-section admin-users-section" id="user-management" aria-labelledby="admin-users-title" hidden>
+            <div class="section-heading admin-users-heading">
+              <div><span class="section-kicker">ACCESS CONTROL</span><h2 id="admin-users-title">User and expert access</h2><p>Assign application roles to registered demonstration accounts. A role change updates backend authorization.</p></div>
+              <label class="admin-user-search"><span class="sr-only">Search registered users</span><input id="admin-user-search" type="search" placeholder="Search name, email, or username" /></label>
+            </div>
+            <article class="panel admin-users-panel">
+              <div class="admin-users-summary"><strong id="admin-user-count">0</strong><span>registered accounts</span><button class="table-refresh" id="refresh-admin-users" type="button">Refresh users</button></div>
+              <div class="dashboard-table-scroll">
+                <table class="dashboard-table admin-users-table">
+                  <thead><tr><th scope="col">NAME</th><th scope="col">EMAIL</th><th scope="col">USERNAME</th><th scope="col">ROLE</th><th scope="col">STATUS</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+                  <tbody id="admin-user-rows"></tbody>
+                </table>
+                <div class="dashboard-empty-state" id="admin-users-empty" hidden><strong>No accounts found</strong><span>Try a different search term.</span></div>
+              </div>
+              <p class="admin-access-note">Only an existing administrator can change roles. Do not assign the Medical Expert role as a real credential or qualification; this is a demonstration permission.</p>
+            </article>
+          </section>
+
+          <section class="quick-actions-grid" aria-label="Additional workspace actions">
+            <article class="quick-action-card" id="analyze-adr">
+              <span class="quick-action-icon quick-blue"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="9"/></svg></span>
+              <div><span class="section-kicker">CASE INTAKE</span><h2>Analyze ADR</h2><p>Open the analysis page for rule-based priority and experimental ML output.</p></div>
+              <button class="secondary-button" id="analyze-button" type="button">Create demo report <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="quick-action-card" id="voice-reporting">
+              <span class="quick-action-icon quick-green"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></span>
+              <div><span class="section-kicker">MULTILINGUAL INTAKE</span><h2>Voice Reporting</h2><p>Try optional browser speech input in English, Hindi, or Telugu. Review and correct transcripts.</p></div>
+              <button class="secondary-button" id="voice-report-button" type="button">Open voice form <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="quick-action-card" id="settings">
+              <span class="quick-action-icon quick-violet"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="9"/></svg></span>
+              <div><span class="section-kicker">WORKSPACE</span><h2>Settings</h2>              <p>Only synthetic demonstration data should be entered. Reports are stored in the configured MySQL database.</p></div>
+              <span class="settings-state"><i></i> Demo mode on</span>
+            </article>
+          </section>
+
+          <footer class="dashboard-footer"><span>© 2026 PharmaShield AI <span aria-hidden="true">·</span> Internship showcase prototype</span><span>Sample data only <span aria-hidden="true">·</span> Human review required</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="report-modal" hidden>
+      <section class="report-modal dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" aria-describedby="report-modal-description">
+        <div class="modal-header">
+          <div><span class="modal-kicker">SYNTHETIC REPORT FORM</span><h2 id="report-modal-title">New ADR report</h2><p id="report-modal-description">Use synthetic details only. The report is saved to the configured demo database.</p></div>
+          <button class="modal-close" id="close-report" type="button" aria-label="Close report form">×</button>
+        </div>
+        <form id="dashboard-report-form">
+          <label class="form-field"><span>Medicine name <b>*</b></span><input id="report-medicine" name="medicine" type="text" maxlength="80" placeholder="e.g., DemoMedicine" required /></label>
+          <label class="form-field dashboard-reaction-field"><span>Reported reaction <b>*</b></span><textarea id="report-reaction" name="reaction" rows="3" maxlength="240" placeholder="Describe the reported reaction" required></textarea></label>
+          <div class="form-grid">
+            <label class="form-field"><span>Synthetic patient age <b>*</b></span><input id="dashboard-patient-age" name="patientAge" type="number" min="1" max="120" required /></label>
+            <label class="form-field"><span>Gender <b>*</b></span><select id="dashboard-patient-gender" name="gender" required><option value="" selected disabled>Select a synthetic value</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+            <label class="form-field"><span>Dosage <b>*</b></span><input id="dashboard-dosage" name="dosage" type="text" maxlength="60" placeholder="e.g., 500 mg" required /></label>
+            <label class="form-field"><span>Date of reaction <b>*</b></span><input id="dashboard-reaction-date" name="reactionDate" type="date" required /></label>
+          </div>
+          <label class="form-field dashboard-language-field"><span>Voice input language</span><select id="report-language" name="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option></select></label>
+          <div class="dashboard-voice-controls">
+            <button class="secondary-button" id="voice-input-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5M7 17.5h6"/></svg><span>Start voice input</span></button>
+            <span class="voice-hint" id="voice-input-status" aria-live="polite">Speech support varies by browser. Check and correct any transcript before submitting.</span>
+          </div>
+          <div class="form-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 5v5.7c0 4.1-3.2 6.5-8 8.3-4.8-1.8-8-4.2-8-8.3V5l8-2.5Z"/><path d="M10 6.5v4M10 13.5h.01"/></svg><span>Java demo rules provide an experimental priority, not a diagnosis. Human review is required. Never enter real patient information.</span></div>
+          <div class="modal-actions"><button class="cancel-button" id="cancel-report" type="button">Cancel</button><button class="primary-button" type="submit">Save synthetic report <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="profile-menu" id="profile-menu" role="menu" aria-label="Account menu" hidden>
+      <button class="profile-menu-item" id="profile-menu-my-profile" type="button" role="menuitem">My Profile</button>
+      <button class="profile-menu-item" id="profile-menu-logout" type="button" role="menuitem"><span>Logout</span></button>
+    </div>
+    <div class="toast-region" id="dashboard-toast" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "PharmashiledApplication",
+            "request": "launch",
+            "mainClass": "PharmashiledApplication",
+            "projectName": "com.pharmashield-pharmashield"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-PharmashieldApplication<com.pharmashield-pharmashield>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.pharmashield.pharmashield.PharmashieldApplication",
+            "projectName": "com.pharmashield-pharmashield",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

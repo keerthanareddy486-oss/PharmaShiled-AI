@@ -1,0 +1,33 @@
+.register-panel { padding-right: clamp(24px, 4vw, 58px); padding-left: clamp(24px, 4vw, 58px); }
+.register-wrap { max-width: 430px; padding-top: 20px; padding-bottom: 20px; }
+.register-wrap .form-intro { margin-bottom: 17px; }
+.register-wrap .field-label { margin-top: 10px; }
+.register-wrap .field-label:first-of-type { margin-top: 0; }
+.register-wrap .input-wrap { height: 42px; }
+.register-wrap .field-error:not(:empty) { min-height: 12px; margin-top: 3px; font-size: 9px; }
+.register-wrap .register-prompt { margin-top: 13px; margin-bottom: 13px; }
+.register-wrap .auth-notice { padding: 9px 11px; }
+
+@media (max-width: 900px) {
+  .register-panel { padding-right: 22px; padding-left: 22px; }
+  .register-wrap { padding-top: 14px; padding-bottom: 14px; }
+  .register-wrap .form-intro { margin-bottom: 13px; }
+  .register-wrap .field-label { margin-top: 7px; }
+  .register-wrap .input-wrap { height: 39px; }
+  .register-wrap .register-prompt { margin-top: 10px; margin-bottom: 10px; }
+}
+
+@media (max-width: 680px) {
+  .register-panel { padding: 20px 24px 18px; }
+  .register-wrap { padding-top: 24px; padding-bottom: 25px; }
+  .register-wrap .mobile-brand { margin-bottom: 23px; }
+  .register-wrap .form-intro { margin-bottom: 15px; }
+  .register-wrap .field-label { margin-top: 9px; }
+  .register-wrap .input-wrap { height: 43px; }
+  .register-wrap .register-prompt { margin-top: 14px; margin-bottom: 14px; }
+}
+
+@media (max-width: 380px) {
+  .register-panel { padding-right: 18px; padding-left: 18px; }
+  .register-wrap { padding-top: 20px; }
+}

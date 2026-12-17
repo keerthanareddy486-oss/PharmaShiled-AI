@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Evidence-linked PharmaShield AI safety assistant demonstration." />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>Safety Assistant | PharmaShield AI</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="assistant.css" />
+    <script src="js/api.js?v=auth-phase2" defer></script>
+    <script src="js/assistant.js" defer></script>
+  </head>
+  <body class="assistant-page">
+    <header class="assistant-header">
+      <a class="assistant-brand" href="../index.html"><span aria-hidden="true">✚</span> PharmaShield AI</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="analyze.html">ADR analysis</a>
+        <a href="../dashboard.html">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="assistant-layout">
+      <section class="assistant-intro">
+        <p class="assistant-eyebrow">EVIDENCE-LINKED SUPPORT</p>
+        <h1>PharmaShield Safety Assistant</h1>
+        <p>Ask about drug-label information, get help understanding this demonstration’s analysis, or prepare wording for a report you will review yourself.</p>
+        <div class="assistant-safety-note" role="note">
+          <strong>Demonstration only</strong>
+          <span>This assistant does not diagnose, determine causality, or recommend treatment. Use synthetic information only. For urgent or severe symptoms, seek emergency medical care or qualified clinical help.</span>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested requests">
+          <button type="button" data-intent="ADR_GUIDANCE" data-prompt="What information should I include when documenting a suspected adverse drug reaction?">Guide me through an ADR report</button>
+          <button type="button" data-intent="REPORT_DRAFT" data-prompt="Help me draft a clear report using these fictional details: medicine DemoMedicine, headache after taking it. Ask me for any missing facts.">Draft from fictional details</button>
+          <button type="button" data-intent="DASHBOARD_INSIGHTS" data-prompt="Summarize the patterns in my dashboard and explain their limits.">Summarize my dashboard</button>
+        </div>
+      </section>
+
+      <section class="assistant-panel" aria-labelledby="conversation-title">
+        <div class="assistant-panel-heading">
+          <div><span class="assistant-eyebrow">PRIVATE SESSION</span><h2 id="conversation-title">Ask a question</h2></div>
+          <button class="assistant-clear" id="clear-conversation" type="button">Clear chat</button>
+        </div>
+
+        <div class="assistant-transcript" id="assistant-transcript" role="log" aria-live="polite" aria-relevant="additions text">
+          <article class="assistant-message assistant-message--bot">
+            <strong>PharmaShield Assistant</strong>
+            <p>I can help with synthetic ADR documentation, explain this app’s experimental outputs, and retrieve public drug-label references. Select a support type to begin.</p>
+          </article>
+        </div>
+
+        <form id="assistant-form" class="assistant-form">
+          <label class="assistant-field"><span>Support type</span>
+            <select id="assistant-intent" name="intent">
+              <option value="CONVERSATION">General conversation</option>
+              <option value="DRUG_SAFETY">Drug-label question</option>
+              <option value="EXPLAIN_ANALYSIS">Explain ADR analysis</option>
+              <option value="ADR_GUIDANCE">ADR reporting guidance</option>
+              <option value="REPORT_DRAFT">Draft report wording</option>
+              <option value="DASHBOARD_INSIGHTS">Dashboard insights</option>
+            </select>
+          </label>
+
+          <label class="assistant-field" id="medicine-field" hidden><span>Medicine name</span>
+            <input id="assistant-medicine" name="medicineName" type="text" maxlength="255" autocomplete="off" placeholder="Use a generic or brand name" />
+          </label>
+
+          <div class="assistant-analysis-fields" id="analysis-fields" hidden>
+            <label class="assistant-field"><span>Dosage (optional)</span><input id="analysis-dosage" type="text" maxlength="100" placeholder="Synthetic example only" /></label>
+            <label class="assistant-field assistant-field--wide"><span>Reported symptoms</span><input id="analysis-symptoms" type="text" maxlength="5000" placeholder="Describe the synthetic symptoms" /></label>
+            <label class="assistant-field assistant-field--wide"><span>Additional description (optional)</span><input id="analysis-description" type="text" maxlength="5000" /></label>
+          </div>
+
+          <label class="assistant-field"><span>Your question or task</span>
+            <textarea id="assistant-message" name="message" rows="3" maxlength="2000" required placeholder="Use synthetic details. Do not include names, contact details, or other identifiers."></textarea>
+          </label>
+
+          <label class="assistant-consent">
+            <input id="assistant-consent" type="checkbox" />
+            <span>Allow this synthetic request, selected context, and retrieved public excerpts to be sent to the configured external retrieval and language-model services. Never include real patient information. Leave unchecked to receive links only.</span>
+          </label>
+
+          <div class="assistant-form-footer">
+            <span id="assistant-status" role="status" aria-live="polite">Chat history stays in this browser tab and is not saved by PharmaShield.</span>
+            <button id="assistant-send" type="submit"><span>Ask assistant</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <p class="assistant-footer-note">Drug-label retrieval currently uses U.S. FDA openFDA labeling. It may not match labels approved or marketed in your country. Indian reporting links point to IPC/PvPI and CDSCO. References are informational, not clinical validation.</p>
+      </section>
+    </main>
+  </body>
+</html>

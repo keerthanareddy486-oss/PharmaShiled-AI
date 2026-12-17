@@ -1,0 +1,25 @@
+text,label,synthetic
+Headache is listed as the only symptom in this synthetic note.,ROUTINE_REVIEW,true
+Nausea is the only symptom in this synthetic example.,ROUTINE_REVIEW,true
+Vomiting is described as the only symptom in the synthetic entry.,ROUTINE_REVIEW,true
+Skin rash is the only symptom described in this example.,ROUTINE_REVIEW,true
+Dizziness is the only symptom listed in the synthetic note.,ROUTINE_REVIEW,true
+Swelling is mentioned as the only symptom in this sample.,ROUTINE_REVIEW,true
+Dry mouth is listed in this synthetic demonstration.,ROUTINE_REVIEW,true
+Fatigue is noted as the only symptom in this synthetic example.,ROUTINE_REVIEW,true
+Mild stomach discomfort is described in the synthetic example.,ROUTINE_REVIEW,true
+Taste change is the only symptom listed in this demonstration.,ROUTINE_REVIEW,true
+Itching is described in a synthetic note.,ROUTINE_REVIEW,true
+Mild skin irritation is mentioned in this example.,ROUTINE_REVIEW,true
+Headache and nausea are both reported in this synthetic example.,REVIEW_REQUIRED,true
+Nausea and vomiting are both mentioned in this demonstration text.,REVIEW_REQUIRED,true
+Skin rash with swelling is described in this synthetic entry.,REVIEW_REQUIRED,true
+Difficulty breathing is reported in this synthetic example.,REVIEW_REQUIRED,true
+Breathing difficulty is reported in this demonstration text.,REVIEW_REQUIRED,true
+Anaphylaxis is mentioned in this synthetic example.,REVIEW_REQUIRED,true
+Hospitalization is mentioned in this synthetic demonstration.,REVIEW_REQUIRED,true
+Dizziness and vomiting are both noted in this example.,REVIEW_REQUIRED,true
+Several symptoms include skin rash and nausea in this synthetic note.,REVIEW_REQUIRED,true
+Trouble breathing with swelling is described in this demonstration text.,REVIEW_REQUIRED,true
+Shortness of breath is reported in this synthetic example.,REVIEW_REQUIRED,true
+Headache nausea vomiting and dizziness are listed in this synthetic note.,REVIEW_REQUIRED,true

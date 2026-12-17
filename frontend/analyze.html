@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PharmaShield AI experimental demonstration page for adverse drug reaction review." />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>AI-Powered ADR Analysis | PharmaShield AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="analyze.css" />
+    <script src="js/api.js?v=auth-phase2" defer></script>
+    <script src="analyze.js" defer></script>
+  </head>
+  <body class="analysis-page">
+    <div class="app-shell">
+      <aside class="sidebar" id="analysis-sidebar" aria-label="Main navigation">
+        <a class="brand" href="../index.html" aria-label="PharmaShield AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3.5 27 7.7v7.8c0 6.3-4.5 10.8-11 13-6.5-2.2-11-6.7-11-13V7.7L16 3.5Z" fill="currentColor" opacity=".16" />
+              <path d="M16 3.5 27 7.7v7.8c0 6.3-4.5 10.8-11 13-6.5-2.2-11-6.7-11-13V7.7L16 3.5Z" stroke="currentColor" stroke-width="2" />
+              <path d="M16 10v11M10.5 15.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>PharmaShield</strong><span>AI SAFETY PLATFORM</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list" aria-label="Workspace pages">
+          <a class="nav-link" href="../index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="../dashboard.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12M10 19.5V5M16 19.5v-9M22 19.5H2"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link active" href="analyze.html#analysis-form" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>Analyze ADR</span>
+          </a>
+          <a class="nav-link" href="voice-report.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+            <span>Voice Reporting</span>
+          </a>
+          <a class="nav-link" href="drug-insights.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.75Z"/><path d="M12 7.5v5M12 16h.01"/></svg>
+            <span>Drug Safety Insights</span>
+          </a>
+          <a class="nav-link" href="cases.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4.25 4.5v12H7a2 2 0 0 1-2-2v-12a2.5 2.5 0 0 1 2-2.5Z"/><path d="M14 4v5h4M8.5 13h7M8.5 16.5h7"/></svg>
+            <span>Reports</span>
+          </a>
+          <a class="nav-link" href="assistant.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4.5 3v-3H5z"/><path d="M8 9h8M8 12h5"/></svg><span>Safety Assistant</span></a>
+          <a class="nav-link" href="../dashboard.html#settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15.1 21 16.3l-1.8 3.1-1.9-.7a7.6 7.6 0 0 1-1.7 1l-.3 2h-3.6l-.3-2a7.6 7.6 0 0 1-1.7-1l-1.9.7-1.8-3.1 1.6-1.2a7 7 0 0 1 0-2.1L6 11.8l1.8-3.1 1.9.7a7.6 7.6 0 0 1 1.7-1l.3-2h3.6l.3 2a7.6 7.6 0 0 1 1.7 1l1.9-.7 1.8 3.1-1.6 1.2a7 7 0 0 1 0 2.1Z" transform="translate(-1 -1) scale(.96)"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.5Z"/><path d="m8.7 12.2 2.1 2.1 4.6-4.6"/></svg></span>
+            <strong>Demo workspace</strong>
+            <span>Synthetic demonstration only. Do not enter real patient details.</span>
+          </div>
+          <button class="profile-button analysis-profile" id="analysis-profile" type="button" aria-label="Signed-in account">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Loading account…</strong><small>Loading role</small></span>
+            <svg class="profile-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+      <main class="main-content analysis-main" id="analysis-page">
+        <header class="topbar analysis-topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><a href="../dashboard.html">Dashboard</a><span class="crumb-separator">/</span><strong>ADR Analysis</strong></div>
+          <div class="analysis-topbar-actions">
+            <span class="environment-pill"><span></span> DEMO ENVIRONMENT</span>
+            <button class="icon-button notification-button" id="notification-button" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><i></i>
+            </button>
+            <span class="topbar-avatar" aria-label="Signed-in account">—</span>
+          </div>
+        </header>
+
+        <div class="page-content analysis-content">
+          <section class="analysis-welcome">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> RESPONSIBLE SAFETY REVIEW</div>
+              <h1>AI-Powered ADR Analysis<span class="title-period">.</span></h1>
+              <p class="welcome-subtitle">Analyse reported medicine-related symptoms and identify potential drug safety signals.</p>
+            </div>
+            <span class="analysis-mode"><i></i> DEMONSTRATION MODE</span>
+          </section>
+
+          <div class="analysis-safety-banner" role="note">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7v4.5M10 14.2h.01"/></svg>
+            <p><strong>Experimental demonstration only.</strong> Enter synthetic details only. Results are not clinical findings and must be reviewed by a qualified human.</p>
+          </div>
+
+          <div class="analysis-layout">
+            <section class="panel analysis-form-panel" id="analysis-form" aria-labelledby="form-title">
+              <div class="analysis-panel-heading">
+                <span class="analysis-step">01</span>
+                <div><h2 id="form-title">Report details</h2><p>Enter synthetic information to preview the demo results.</p></div>
+                <span class="required-note"><b>*</b> Required</span>
+              </div>
+
+              <form id="analysis-form-element">
+                <fieldset class="analysis-fieldset">
+                  <legend>Patient &amp; medicine information</legend>
+                  <div class="analysis-field-grid">
+                    <label class="analysis-field">
+                      <span>Patient age <b>*</b></span>
+                      <span class="input-with-suffix"><input id="patient-age" name="age" type="number" min="1" max="120" inputmode="numeric" placeholder="e.g., 42" required /><small>years</small></span>
+                      <small class="field-help">Enter an age from 1 to 120.</small>
+                    </label>
+                    <label class="analysis-field">
+                      <span>Gender <b>*</b></span>
+                      <span class="analysis-select-wrap"><select id="patient-gender" name="gender" required><option value="" selected disabled>Select gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></span>
+                    </label>
+                    <label class="analysis-field">
+                      <span>Medicine name <b>*</b></span>
+                      <input id="medicine-name" name="medicine" type="text" maxlength="100" placeholder="e.g., Amoxicillin" autocomplete="off" required />
+                    </label>
+                    <label class="analysis-field">
+                      <span>Dosage <b>*</b></span>
+                      <input id="medicine-dosage" name="dosage" type="text" maxlength="60" placeholder="e.g., 500 mg twice daily" required />
+                    </label>
+                    <label class="analysis-field">
+                      <span>Date of reaction <b>*</b></span>
+                      <input id="reaction-date" name="reactionDate" type="date" required />
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="analysis-fieldset description-fieldset">
+                  <legend>ADR description</legend>
+                  <label class="analysis-field" for="reaction-description">
+                    <span class="sr-only">Describe the reaction</span>
+                    <textarea id="reaction-description" name="description" rows="6" maxlength="1000" placeholder="Describe the symptoms or side effects experienced after taking the medicine." required></textarea>
+                  </label>
+                  <div class="description-meta"><span>Include when symptoms started and how they changed, if known.</span><span id="character-count" aria-live="polite">0 / 1000</span></div>
+                </fieldset>
+
+                <div class="analysis-form-footer">
+                  <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                  <div class="analysis-form-actions">
+                    <button class="analysis-reset-button" type="reset" id="reset-analysis">Reset form</button>
+                    <button class="primary-button analyze-submit" type="submit" id="analyze-button">
+                      <span class="analysis-spinner" id="analysis-spinner" aria-hidden="true"></span>
+                      <span id="analyze-button-label">Analyze ADR</span>
+                      <svg class="submit-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </section>
+
+            <aside class="analysis-side-column">
+              <section class="panel workflow-panel">
+                <div class="side-panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.75Z"/><path d="M12 7.5v5M12 16h.01"/></svg></div>
+                <span class="section-kicker">REVIEW WORKFLOW</span>
+                <h2>Human review comes first</h2>
+                <p>This prototype does not replace professional judgement. A qualified reviewer should assess each report before any safety decision.</p>
+                <ol class="workflow-steps">
+                  <li><span>1</span><div><strong>Submit report</strong><small>Capture the report details</small></div></li>
+                  <li><span>2</span><div><strong>Review signal</strong><small>Check evidence and context</small></div></li>
+                  <li><span>3</span><div><strong>Document outcome</strong><small>Record a human decision</small></div></li>
+                </ol>
+              </section>
+
+              <section class="side-tip-card">
+                <span class="tip-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a6 6 0 0 0-3.5 10.9c.7.5 1 1 1 1.8h5c0-.8.3-1.3 1-1.8A6 6 0 0 0 10 2.5ZM8 17h4M8.7 19h2.6"/></svg></span>
+                <div><strong>Helpful reporting tip</strong><p>Describe what happened in the patient's own words. Avoid adding assumptions about the cause.</p></div>
+              </section>
+            </aside>
+          </div>
+
+          <section class="analysis-results panel" id="analysis-results" aria-labelledby="results-title" aria-live="polite" hidden>
+            <div class="results-heading">
+              <div>
+                <span class="analysis-step result-step">02</span>
+                <div><span class="section-kicker">EXPERIMENTAL OUTPUT</span><h2 id="results-title">Analysis results</h2><p>Experimental decision-support output only. Qualified human review is required.</p></div>
+              </div>
+              <span class="demo-output-badge"><i></i> EXPERIMENTAL</span>
+            </div>
+
+            <div class="severe-warning-alert" id="severe-warning-alert" role="alert" hidden>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7v4.5M10 14.2h.01"/></svg>
+              <div>
+                <strong>Severe adverse reaction warning detected</strong>
+                <p id="severe-warning-message">Rule-based safety checks flagged a severe phrase. Prompt qualified human assessment is required.</p>
+              </div>
+            </div>
+
+            <div class="result-summary-grid">
+              <article class="result-card probability-card">
+                <div class="result-card-heading"><span class="result-icon probability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12M10 19.5V5M16 19.5v-9M22 19.5H2"/></svg></span><div><span>Model output</span><small>Not clinical confidence</small></div></div>
+                <div class="probability-value"><strong id="probability-value">Not run</strong><span id="probability-meta">Experimental</span></div>
+                <div class="probability-track" aria-hidden="true"><span id="probability-fill"></span></div>
+                <p class="probability-footnote">Experimental probabilities are not validated clinical confidence scores.</p>
+              </article>
+              <article class="result-card priority-result-card">
+                <div class="result-card-heading"><span class="result-icon priority-result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 20 6v5.7c0 4.6-3.2 7.9-8 9.55-4.8-1.65-8-4.95-8-9.55V6l8-2.75Z"/><path d="M12 7.5v5M12 16h.01"/></svg></span><div><span>Review priority</span><small>Human review required</small></div></div>
+                <div class="priority-result-value"><span class="review-priority priority-medium" id="review-priority">—</span><span>Java safety assessment</span></div>
+                <p class="priority-footnote">A severe rule-based warning cannot be downgraded by the ML service.</p>
+              </article>
+            </div>
+
+            <div class="extracted-results-grid">
+              <article class="extracted-card">
+                <div class="extracted-heading"><span class="extracted-icon medicine-extracted-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 12a4.25 4.25 0 0 1-6 6L2 10a4.25 4.25 0 0 1 6-6Z"/><path d="m6 14 6-6"/></svg></span><div><h3>Medicine names</h3><span>Entered report value · demo</span></div></div>
+                <div class="extracted-value" id="result-medicine"></div>
+              </article>
+              <article class="extracted-card">
+                <div class="extracted-heading"><span class="extracted-icon symptom-extracted-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2.2-5 3.6 10 2.2-5H20"/></svg></span><div><h3>Reported symptoms</h3><span>Report text · not medically interpreted</span></div></div>
+                <div class="extracted-value symptom-value" id="result-symptoms"></div>
+              </article>
+              <article class="extracted-card keyword-card">
+                <div class="extracted-heading"><span class="extracted-icon keyword-extracted-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span><div><h3>Highlighted keywords</h3><span>Visible words from the description</span></div></div>
+                <div class="keyword-list" id="result-keywords"></div>
+              </article>
+            </div>
+
+            <article class="analysis-explanation">
+              <span class="explanation-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.5h.01"/></svg></span>
+              <div><strong>About this experimental output</strong><p id="analysis-explanation">Results are generated by the connected experimental backend and are not validated clinical predictions.</p></div>
+            </article>
+            <div class="analysis-safety-disclaimer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z"/><path d="M10 7v4.5M10 14.2h.01"/></svg><p>AI-generated information is experimental decision-support output and is not a confirmed medical diagnosis. All reports require appropriate human review.</p></div>
+          </section>
+
+          <footer class="analysis-footer"><span>PharmaShield AI · Internship showcase prototype</span><span>Demonstration data only <i>·</i> Human review required</span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
